@@ -102,7 +102,7 @@ export function Dock() {
         layout
         onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="glass holo-edge rounded-[22px] px-2 py-1.5 flex items-end gap-1 overflow-x-auto bg-obsidian/60"
+        className="glass holo-edge rounded-[22px] px-2 py-1.5 flex items-end gap-1 overflow-x-auto bg-obsidian/90"
       >
         <AnimatePresence initial={false}>
           {(expanded ? MODULES : MODULES.filter((m) => m.id === route.module || m.id === 'command')).map((m) => (

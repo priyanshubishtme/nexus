@@ -49,7 +49,7 @@ export default function App() {
         useApp.getState().setSession(!s.initialized ? 'uninitialized' : !s.authenticated ? 'login' : s.locked ? 'locked' : 'ready', s.username);
       })
       .catch(() => useApp.getState().setSession('login'));
-    return onAuthProblem((status) => {
+    const off = onAuthProblem((status) => {
       if (status === 423) useApp.getState().setSession('locked');
       else {
         setCsrf(null);
@@ -58,6 +58,9 @@ export default function App() {
         setBooted(false);
       }
     });
+    return () => {
+      off();
+    };
   }, []);
 
   // Load preferences whenever we (re)gain an unlocked session.

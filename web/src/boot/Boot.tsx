@@ -53,6 +53,7 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
     if (phase !== 'diag') return;
     let cancelled = false;
     sfx.boot();
+    setLines([]);
     (async () => {
       for (const c of CHECKS) {
         if (cancelled) return;
@@ -64,6 +65,7 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
         } catch {
           result = 'failed';
         }
+        if (cancelled) return;
         setLines((l) => l.map((x) => (x.label === c.label ? { ...x, result } : x)));
       }
       await new Promise((r) => setTimeout(r, 300));

@@ -16,7 +16,8 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "types": ["node", "vite/client"]
+    "types": ["node", "vite/client"],
+    "paths": { "@shared/*": ["./shared/*"] }
   },
   "include": ["web/src", "server", "shared", "tests", "vite.config.ts"]
 }

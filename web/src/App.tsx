@@ -8,6 +8,7 @@ import { CommandPalette } from './components/CommandPalette.tsx';
 import { ConfirmHost } from './components/ui.tsx';
 import { BootScreen, LockScreen } from './boot/Boot.tsx';
 import { applyTheme } from './lib/theme.ts';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 
 const modules = {
   command: lazy(() => import('./modules/CommandCentre.tsx')),
@@ -73,7 +74,7 @@ export default function App() {
   const showOS = booted && (session === 'ready' || session === 'locked');
 
   return (
-    <>
+    <ErrorBoundary label="core">
       <Background />
       {!showOS && session !== 'loading' && session !== 'locked' && <BootScreen onDone={finishBoot} />}
       {!booted && session === 'locked' && <LockedBoot onReady={finishBoot} />}
@@ -85,7 +86,11 @@ export default function App() {
             <div className={focusMode ? 'max-w-4xl mx-auto px-4 md:px-8 pt-16 pb-16' : 'max-w-[1500px] mx-auto px-4 md:px-8 pt-16 pb-28'}>
               <PageTransition id={route.module}>
                 <Suspense fallback={<div className="py-24 text-center font-mono text-xs tracking-[0.3em] text-accent nx-pulse">LOADING MODULE…</div>}>
-                  {session === 'ready' && <Module />}
+                  {session === 'ready' && (
+                    <ErrorBoundary key={route.module} label={route.module}>
+                      <Module />
+                    </ErrorBoundary>
+                  )}
                 </Suspense>
               </PageTransition>
             </div>
@@ -98,7 +103,7 @@ export default function App() {
       {session === 'locked' && <LockScreen />}
       <Toasts />
       <ConfirmHost />
-    </>
+    </ErrorBoundary>
   );
 }
 
